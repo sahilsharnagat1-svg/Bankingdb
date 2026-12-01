@@ -12,3 +12,1151 @@ phone varchar(10)
 );
 
 desc customer;
+
+alter table customer
+ADD constraint pk_customer_id primary key (customerID);
+
+select * from customers;
+
+alter table customer
+Add AccountcreationDate date;
+
+create table Accounts (
+AccountID int,
+Accounttypee varchar (20),
+Balance decimal(10,2)
+);
+
+desc accounts;
+
+alter table accounts
+ADD constraint pk_Account_id primary key (AccountID);
+
+
+create table Transactions (
+transactionID int,
+transactionsDate date,
+amount decimal(10,2),
+transactionType varchar(20)
+);
+
+desc transactions;
+
+alter table transactions
+ADD constraint pk_transaction_id primary key (transactionID);
+
+
+create table AccountBranches (
+AssignmentDate date
+);
+
+create table Loans (
+LoanID int,
+LoanAmount Decimal(10,2),
+InterestRate Decimal(5,2),
+StartDate Date,
+EndDate Date
+);
+
+desc Loans;
+
+alter table loans
+add constraint pk_loan_id primary key (loanID);
+
+alter table customer
+ADD DateofBirth date;
+
+desc customer;
+
+alter table customer
+modify phone varchar(20);
+
+desc customer;
+
+alter table accounts
+ADD constraint chk_MinBalance
+check (Balance >= 1000);
+
+desc accounts;
+
+drop table accountbranches;
+
+alter table accounts
+ADD customerID int;
+
+alter table accounts
+add constraint FK_Accounts_customers
+foreign key (customerID)
+references customer (customerID);
+
+
+alter table customer
+modify firstname varchar(50) not null;
+
+desc customer;
+
+alter table customer
+add constraint uq_Email unique (Email);
+
+create table branches (
+branchID int,
+branchName varchar(100),
+branchaddress varchar(200),
+branchphone varchar(15)
+);
+drop table branches;
+
+create table branches (
+branchID int,
+branchName varchar(100),
+branchaddress varchar(200),
+branchphone varchar(15)
+);
+
+alter table branches
+add constraint pk_branch_ID primary key (branchID);
+
+desc branches;
+
+alter table customer 
+alter column lastname set default "NA";
+
+alter table accounts
+add branchID int;
+
+alter table accounts
+add constraint FK_accounts_branches
+foreign key (branchID)
+references branches (branchID);
+
+desc branches;
+
+alter table branches
+add constraint pk_branches_id primary key (branchID);
+
+alter table transactions
+add accountID int;
+
+alter table transactions
+add constraint FK_transactions_accounts
+foreign key (accountID)
+references accounts (accountID);
+
+
+alter table loans
+add customerID int;
+
+alter table loans
+add constraint FK_customers_accounts
+foreign key (customerID)
+references customer (customerID);
+
+desc loans;
+
+
+
+
+create table kyc(
+kycID int primary key,
+aadhaarNO varchar(12) not null,
+panNo varchar(10) not null,
+customerid int not null,
+constraint fk_customer
+foreign key (customerid) references customer(customerid)
+);
+
+show create table accounts;-- you can change table name as per your requirement
+
+-- you can get infromation about constraints applied on a specific table 
+
+-- by the query written below
+
+select
+     constraint_name,
+     constraint_type
+     from information_schema.table_constraints
+     where table_schema = 'bankingdb'
+     and table_name = 'kyc';
+     
+     desc kyc;
+   
+   insert into customer
+
+values (101,'Amit','Gupta','amit@gmail.com','1234567890','2024-01-15','1998-05-10');
+
+select * from customer;
+
+insert into customer (CustomerID,firstname,lastname,email,phone,AccountCreationdate,DateOfBirth)
+
+values (102,'Aryan','Gupta','aryan@gmail.com','1284467566','2025-07-15','1995-03-05');
+
+insert into customer
+
+value (103,'Aditya','Shahu','Adi@gmail.com','8446588158','2026-8-21','2024-5-12');
+
+insert into customers
+
+value (104,'Swastik','Gupta','Swastik@gmail.com','8446215495','2024-6-22','2006-8-15');
+   
+insert into customer
+(phone,email,lastname,firstname,accountcreationdate,dateofbirth,customerid)
+value ('9876543212','rahul@gmail.com','Verma','Rahul','2024-03-12','1997-11-14',103);
+     
+     
+     INSERT INTO Customer
+VALUES
+(104,'Sneha','Joshi','sneha@gmail.com','9876543213','2024-04-18','2000-01-05'),
+(105,'Karan','Mehta','karan@gmail.com','9876543214','2024-05-25','1996-12-30');
+
+select * from customer;
+
+
+INSERT INTO Branches
+VALUES
+(1,'Nagpur Branch','Sitabuldi, Nagpur','0712-123456'),
+(2,'Pune Branch','Shivaji Nagar, Pune','020-223344'),
+(3,'Mumbai Branch','Andheri, Mumbai','022-334455');
+
+select * from branches;
+
+INSERT INTO accounts
+VALUES
+(1001,'Savings',25000,101,1),
+(1002,'Current',45000,102,2),
+(1003,'Savings',18000,103,1),
+(1004,'Current',72000,104,3),
+(1005,'Savings',15000,105,2);
+
+select * from accounts;
+
+INSERT INTO Transactions
+VALUES
+(1,'2025-01-10',5000,'Deposit',1001),
+(2,'2025-01-12',2000,'Withdrawal',1001),
+(3,'2025-01-13',7000,'Deposit',1002),
+(4,'2025-01-15',3000,'Withdrawal',1003),
+(5,'2025-01-16',10000,'Deposit',1004);
+
+select * from transactions;
+
+INSERT INTO Loans
+VALUES
+(501,500000,8.5,'2024-01-01','2029-01-01',101),
+(502,250000,9.0,'2024-03-15','2028-03-15',103),
+(503,700000,7.8,'2024-06-20','2031-06-20',104);
+
+select * from loans;
+
+select * from customer;     
+
+
+update customer
+set email = 'amit2026@yahoo.com'
+where customerid = 101;
+
+update customer
+set lastname = 'pal'
+where customerid = 102;
+
+select * from branches;
+
+update branches
+set branchaddress = 'Civil Lines,Nagpur',
+branchphone = '0712-562692'
+where branchid = 1;
+
+select * from kyc;
+
+delete from kyc where kycID = 702;
+ 
+insert into kyc
+values (701,'124562315325','HGKUY8585U',101),
+(702,'124523648533','FGHSY8585U',103),
+ (703,'733829361532','JFUEK8585U',105);
+ 
+ delete from kyc where kycID;
+ 
+ select * from customer;
+ 
+ 
+ select * from accounts;
+ 
+select * from accounts
+where balance > 40000; 
+
+select balance,customerid from accounts
+where Balance > 40000;
+ 
+ select accountid,accounttypee,balance from accounts
+ where Accounttypee = 'savings';
+ 
+ select * from customer
+ where customerID = 104;
+ 
+ select * from accounts
+ where accounttypee = "savings" and Balance > 20000;
+ 
+ 
+  select * from accounts
+ where accounttypee = "savings" or Balance > 20000;
+ 
+ select * from accounts 
+ where Accounttypee <> 'savings';
+ 
+ select * from accounts
+ where not Accounttypee = 'savings';
+ 
+ select * from accounts
+ where Accounttypee != 'savings';
+ 
+ 
+ select * from loans;
+ 
+ select * from loans
+ where InterestRate = 8.5 or InterestRate = 9.0 ;
+ 
+  select * from loans
+ where InterestRate in (8.5,9.0);
+ 
+ 
+  select * from loans
+ where InterestRate between 7.5 and 8.5; 
+ 
+ 
+ select * from accounts
+ where Balance between 20000 and 60000;
+ 
+ 
+  select * from accounts
+ where Balance between 20000 and 60000 and Accounttypee = 'current';
+ 
+ select * from customer;
+ 
+ -- like operator
+ 
+ select * from customer
+ where lastname like 'J%';
+
+
+ select * from customer
+ where lastname like '%a';
+ 
+  select * from customer
+ where firstname like 'A___';
+ 
+ 
+ select * from accounts;
+ 
+ -- sort accounts table as per balance in descending order
+ 
+ select * from accounts
+ order by Balance;
+ 
+ 
+ select * from accounts
+ order by Balance desc;
+ 
+  select * from accounts
+ order by Balance desc,Accounttypee desc;
+ 
+ 
+ -- Extra practice data for banking_db (MySQL 8.0)
+-- Run AFTER the original dump has been restored.
+-- Insert order respects foreign keys: branches -> customers -> accounts -> kyc -> loans -> transactions
+-- NOTE: chk_MinBalance requires Balance >= 1000 (NULL is allowed by a CHECK constraint).
+-- NOTE: Aadhaar / PAN values below are FAKE, for practice only.
+ 
+ USE bankingdb;
+ -- ---------------------------------------------------------
+-- BRANCHES  (NULL address / NULL phone; branch 6 has no accounts)
+-- ---------------------------------------------------------
+
+INSERT INTO branches (BranchID, BranchName, BranchAddress, BranchPhone) VALUES
+(4, 'Nashik Branch',      'College Road, Nashik',      NULL),
+(5, 'Chandrapur Branch',  NULL,                        '07172-250100'),
+(6, 'Aurangabad Branch',  'Station Road, Aurangabad',  '0240-334455');
+
+-- ---------------------------------------------------------
+-- CUSTOMERS  (NULL lastname / email / Phone / dates)
+-- ---------------------------------------------------------
+INSERT INTO customer (customerID, FirstName, lastname, email, Phone, AccountCreationDate, DateOfBirth) VALUES
+(106, 'Neha',   'Kulkarni', 'neha.k@gmail.com',       '9876543215', '2024-06-10', '1995-03-18'),
+(107, 'Vikram', 'Singh',    NULL,                     '9876543216', '2024-07-01', '1994-07-07'),
+(108, 'Anjali', NULL,       'anjali@outlook.com',     NULL,         '2024-08-14', '2001-09-12'),
+(109, 'Rohan',  'Deshmukh', 'rohan.d@yahoo.com',      '9876543218', NULL,         '1993-02-25'),
+(110, 'Pooja',  'Joshi',    'pooja@gmail.com',        '9876543219', '2024-09-30', NULL),
+(111, 'Suresh', 'Patil',    NULL,                     NULL,         '2024-10-05', '1990-06-15'),
+(112, 'Meera',  'Nair',     'meera.nair@gmail.com',   '9876543221', '2025-01-20', '1999-12-01'),
+(113, 'Amit',   'Verma',    'amitv@rediffmail.com',   '9876543222', '2025-02-11', '1998-05-10'),
+(115, 'Sanjay', 'Mehta',    'sanjay.m@gmail.com',     NULL,         '2025-04-09', '1988-10-28');
+
+-- lastname omitted on purpose, so the DEFAULT 'NA' is applied
+INSERT INTO customer (customerID, FirstName, email, Phone, AccountCreationDate, DateOfBirth) VALUES
+(114, 'Kavita', 'kavita@gmail.com', '9876543223', '2025-03-03', '2002-04-17');
+
+-- ---------------------------------------------------------
+-- ACCOUNTS  (NULL AccountType / Balance / CustomerID / BranchID)
+-- Customers 114 and 115 intentionally have NO account.
+-- ---------------------------------------------------------
+
+INSERT INTO accounts (AccountID, Accounttypee, Balance, CustomerID, BranchID) VALUES
+(1006, 'Savings', 32000.00,  106,  1),
+(1007, 'Current', 150000.00, 107,  3),
+(1008, 'Savings', NULL,      108,  2),
+(1009, NULL,      5000.00,   109,  4),
+(1010, 'Savings', 1000.00,   110,  4),
+(1011, 'Current', 98000.00,  111,  5),
+(1012, 'Savings', 12000.00,  112,  NULL),
+(1013, 'Current', 27500.50,  101,  3),
+(1014, 'Savings', 60000.00,  NULL, 1),
+(1015, 'Savings', 8500.00,   113,  2);
+
+-- ---------------------------------------------------------
+-- KYC  (table was empty; only some customers have KYC)
+-- No KYC for 108, 110, 111, 113, 114, 115
+-- ---------------------------------------------------------
+
+INSERT INTO kyc (kycid, aadhaarNo, panNo, customerid) VALUES
+(1, '234567890123', 'ABCPS1234A', 101),
+(2, '345678901234', 'BCDPJ2345B', 102),
+(3, '456789012345', 'CDEPV3456C', 103),
+(4, '567890123456', 'DEFPJ4567D', 104),
+(5, '678901234567', 'EFGPM5678E', 105),
+(6, '789012345678', 'FGHPK6789F', 106),
+(7, '890123456789', 'GHIPS7890G', 107),
+(8, '901234567890', 'HIJPD8901H', 109),
+(9, '112233445566', 'IJKPN9012I', 112);
+
+-- ---------------------------------------------------------
+-- LOANS  (NULL InterestRate / LoanAmount / EndDate / CustomerID)
+-- ---------------------------------------------------------
+
+INSERT INTO loans (LoanID, LoanAmount, InterestRate, StartDate, EndDate, CustomerID) VALUES
+(504, 400000.00, 8.25, '2025-01-10', '2030-01-10', 105),
+(505, 150000.00, NULL, '2025-02-01', '2027-02-01', 106),
+(506, 900000.00, 7.50, '2025-03-05', NULL,         107),
+(507, NULL,      9.50, '2025-04-01', '2029-04-01', 109),
+(508, 300000.00, 8.50, '2025-05-15', '2030-05-15', 101),
+(509, 120000.00, 10.00,'2025-06-01', '2026-06-01', NULL);
+
+-- ---------------------------------------------------------
+-- TRANSACTIONS  (NULL Amount / TransactionType / AccountID / TransactionDate)
+-- Accounts 1008, 1009, 1012, 1014 have no transactions.
+-- ---------------------------------------------------------
+
+INSERT INTO transactions (TransactionID, TransactionsDate, Amount, TransactionType, AccountID) VALUES
+(6,  '2025-01-18', 1500.00,  'Deposit',    1005),
+(7,  '2025-01-20', NULL,     'Deposit',    1006),
+(8,  '2025-02-02', 4500.00,  'Withdrawal', 1006),
+(9,  '2025-02-05', 20000.00, 'Deposit',    1007),
+(10, '2025-02-10', 2500.00,  NULL,         1007),
+(11, '2025-02-14', 800.00,   'Transfer',   1001),
+(12, '2025-02-20', 12000.00, 'Transfer',   1004),
+(13, '2025-03-01', 6000.00,  'Deposit',    NULL),
+(14, '2025-03-05', 3500.00,  'Withdrawal', 1010),
+(15, NULL,         9000.00,  'Deposit',    1011),
+(16, '2025-03-15', 500.00,   'Withdrawal', 1002),
+(17, '2025-03-18', 15000.00, 'Deposit',    1013),
+(18, '2025-04-01', 2200.00,  'Withdrawal', 1013),
+(19, '2025-04-10', 7500.00,  'Deposit',    1001),
+(20, '2025-04-12', 1000.00,  'Transfer',   1015);  
+
+-- Quick sanity check
+SELECT 'branches' AS tbl, COUNT(*) AS cnt FROM branches
+UNION ALL SELECT 'customer', COUNT(*) FROM customer
+UNION ALL SELECT 'accounts', COUNT(*) FROM accounts
+UNION ALL SELECT 'kyc', COUNT(*) FROM kyc
+UNION ALL SELECT 'loans', COUNT(*) FROM loans
+UNION ALL SELECT 'transactions', COUNT(*) FROM transactions;
+
+select * from kyc;
+select * from transactions;
+select * from branches;
+select * from accounts;
+select * from loans;
+select * from customer;
+
+-- DISTINCT CLAUSE
+select distinct Accounttypee from accounts;
+select distinct transactiontype from transactions;
+select distinct customerID,LoanID From loans;
+
+-- LIMIT CLAUSE
+select * from transactions
+LIMIT 2;
+
+select * from transactions
+order by Amount desc
+limit 3;
+
+-- Find top 2 transaction having highest withdrawal amount 
+select * from transactions
+where TransactionType = "withdrawal"
+order by Amount desc
+limit 2;
+ -- offset clause
+ select * from customer;
+ select * from customer
+ limit 5 offset 5;
+ 
+ -- Find 3rd customer having highest loan amount
+ select * from loans
+ order by LoanAmount desc
+ limit 1 offset 2;
+
+-- NOT in
+ select * from transactions
+ where TransactionType not in ("deposit","withdrawal");
+ 
+ -- NULL 
+ select customerID,firstname,lastname,email from  customer
+ where email is null;
+ 
+  select customerID,firstname,lastname,email,phone from  customer
+ where email is null and phone is null;
+ 
+ -- CASE statement
+ select loanid,loanamount,customerid,
+ case 
+ when loanamount >= 500000 then "High value loan"
+ when LoanAmount >=200000 then "Medium value loan"
+ else "low value loan"
+ end as loanCategory
+ from loans;
+ 
+ select * from accounts;
+
+
+select now();
+select current_date();
+select curdate();
+select current_time();
+ select curtime();
+ 
+select customerid,firstname,dateofbirth,
+ year(dateofbirth),month(dateofbirth),day(dateofbirth)
+ from customer where customerID = 104;
+ 
+ select customerid,firstname,dateofbirth,
+ year(curdate()) - year(dateofbirth) as age
+ from customer;
+
+
+ select firstname, dateofbirth, round(datediff(curdate(),dateofbirth) / 365,1) as age
+ from customer;
+ 
+  select firstname, dateofbirth, 
+  concat(firstname," age is ",round(datediff(curdate(),dateofbirth) / 365,1)) as age
+ from customer;
+
+select concat(firstname," ",lastname) as fullname,
+accountcreationdate,
+date_add(accountcreationdate, interval 1 year) as kycrenewal
+from customer;
+ 
+ 
+ select date_sub(curdate(), interval 7 day);
+ 
+ -- aggregrate functions 
+ 
+ -- calculate the total balance maintained across all customer accounts
+ 
+ select sum(balance) totalbalance from accounts;
+
+ -- calculate the Average balance maintained across all customer accounts 
+ 
+  select avg(balance) totalbalance from accounts;
+  
+  -- calculate the maitained balance maintained across all customer accounts
+  
+  select min(balance) totalbalance from accounts;
+  
+    -- calculate the maximum balance maintained across all customer accounts
+    
+     select max(balance) totalbalance from accounts;
+     
+     -- determine the total number of customers accounts
+     -- available in the system.
+     select count(*) as noofaccounts from accounts;
+     
+     -- group by
+     
+    select accounttypee, count(*) from accounts group by accounttypee;
+    
+    select accounttypee, sum(balance) as NoOfaccounts from accounts group by accounttypee;
+     
+     select transactionType, sum(amount) as totalAmount
+     from transactions
+     group by transactionType;
+     
+     -- find total accounts for branch and accounttype;
+     select * from accounts;
+     
+          
+          select branchid, accounttypee, count(*) as noofaccounts
+          from accounts
+          group by branchID,Accounttypee
+          order by noOfaccounts desc;
+          
+          -- HAVING clause
+          -- find transaction type where total amount for that transaction type 
+          -- exceeds 20000. 
+select transactionType, sum(amount) as totalAmount
+     from transactions
+     group by transactionType
+     having totalAmount > 10000;
+     
+     select transactionType, sum(amount) as totalAmount
+     from transactions
+     group by transactionType
+     having totalAmount > 10000 and transactionType = "deposit";
+     
+     -- find number of customer according ot year from customers table
+     
+select * from customer;
+
+select year(accountcreationdate) as years, count(*) as totalcustomers
+from customer
+group by years;
+
+select year(accountcreationdate) as years, count(*) as totalcustomers
+from customer
+group by years
+order by totalcustomers ;
+
+select * from loans;
+
+-- find total loan amount for all the customers.alter
+
+select customerid, sum(loanamount) as totalloanamount
+from loans
+group by customerID
+order by customerID;
+
+-- display distinct branchids from accounts
+-- where balance is greater than 30000.
+select * from accounts;
+select distinct branchid,balance from accounts
+where balance > 30000;
+
+-- display all savings accounts belonging to branch 1 or branch 3.
+
+select * from accounts
+where Accounttypee = "savings" and branchID = 1 or branchID = 3;
+
+-- find the average balance of current accounts for each branch
+-- display only branches where the average balance exceeds 40,000.
+
+select branchid,Accounttypee, avg(balance) as avgbalance from accounts
+where Accounttypee = "current"
+group by branchID;
+
+-- Total and average balance per AccountType. How are NULL types and NULL balances treated?
+
+SELECT AccountTypee, SUM(Balance) AS Total, AVG(Balance) AS Average
+FROM accounts GROUP BY AccountTypee;
+
+-- Branches (by BranchID) having more than one account (HAVING)
+
+SELECT BranchID, COUNT(*) AS Accounts
+FROM accounts GROUP BY BranchID HAVING COUNT(*) > 1;
+
+select * from customer;
+select * from accounts;
+
+-- joins combines related rows from different
+-- tables based on a common column
+
+-- 1. Inner Join
+-- matches rows that exist in both tables
+
+-- find all customers who have accounts and show their balance
+
+select c.customerid,c.firstname,c.lastname,a.accounttypee,a.balance
+from customer c
+inner join accounts a 
+on c.customerID = a.customerID;
+       
+select *
+from customer c
+inner join accounts a 
+on c.customerID = a.customerID;
+
+ -- find all the customers who have loans . 
+ -- output should contain customerid,firstname,lastname,phone, loanamount
+ 
+ select c.customerid,c.firstname,c.lastname,c.phone,l.loanamount
+ from customer c 
+ join loans l  # by default mysql uses inner join if join type is not mentioned
+ on c.customerID = l.customerID;
+ 
+ -- get customer name, account type , balance , branch name from related table.
+ 
+ select concat_ws(" ",c.firstname,c.lastname) as fullname,a.accounttypee,a.balance,b.branchname
+ from customer c 
+ join accounts a 
+ on c.customerID = a.customerId
+ join branches b 
+ on b.branchID = b.branchID
+ order by c.customerID;
+ 
+ -- left join
+ -- returns all rows from the left table, and matched rows from the right
+ -- get data for all customers and show  their balance
+ 
+ select c.customerid,c.firstname,c.lastname,a.accounttypee,a.balance
+from customer c
+left join accounts a 
+on c.customerID = a.customerID;
+
+ -- find customers who are registered but dont have account
+ 
+  select c.customerid,c.firstname,c.lastname,a.accounttypee,a.balance
+from customer c
+left join accounts a 
+on c.customerID = a.customerID
+where a.Accounttypee is null and a.Balance is null;
+ 
+ -- right join
+ 
+  select c.customerid,c.firstname,c.lastname,a.accounttypee,a.balance
+from customer c
+right join accounts a 
+on c.customerID = a.customerID;
+ 
+ -- full
+ select * from customer c 
+ left join accounts a 
+ on c.customerID = a.customerID
+ union
+ select * from customer c 
+ right join accounts a 
+ on c.customerID = a.customerID;
+ 
+ -- cross join
+ select * from customer c 
+ cross join accounts a;
+ 
+ -- find the number of accounts held by each customer. 
+ 
+ select c.customerID,c.firstname, c.lastname,count(a.Accounttypee) as noOfaccount
+ from customer c 
+ left join accounts a 
+ on c.customerID = a.customerID
+ group by customerID;
+
+-- find the number of customers for each account typee
+
+select accounttypee,count(*)
+from accounts
+group by Accounttypee;
+
+select a.Accounttypee,count(a.customerid) as totalcustomer
+ from accounts a 
+ left join customer c 
+ on a.customerID = c.customerID
+ group by a.Accounttypee;
+
+-- find the customer who have more than one account
+ 
+  
+ select c.customerID,c.firstname, c.lastname,count(a.Accounttypee) as noOfaccount
+ from customer c 
+ left join accounts a 
+ on c.customerID = a.customerID
+ group by customerID
+ having noOfaccount > 1;
+
+-- find customer who have never performed a transactions
+
+select c.customerid,c.firstname,c.lastname,a.AccountID,t.transactionID
+from customer c 
+right join accounts a 
+on c.customerID = a.customerID
+left join transactions t 
+on a.AccountID = t.accountID
+where t.transactionID is null;
+
+-- self join
+-- not a new
+
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50) NOT NULL,
+    ManagerID INT,
+    Department VARCHAR(50),
+    Salary DECIMAL(10,2),
+    JoiningDate DATE,
+    BranchID INT,
+    FOREIGN KEY (ManagerID)
+    REFERENCES Employees(EmployeeID),
+    FOREIGN KEY (BranchID)
+    REFERENCES Branches(BranchID)
+);
+
+desc employees;
+select * from branches;
+INSERT INTO Employees
+    (EmployeeID, EmployeeName, ManagerID, Department, Salary, JoiningDate, BranchID)
+VALUES
+    (1, 'Rajesh Sharma', NULL, 'Management', 120000.00, '2018-04-15', 1),
+    (2, 'Priya Patel', 1, 'Human Resources', 75000.00, '2019-06-10', 2),
+    (3, 'Amit Kumar', 1, 'Finance', 82000.00, '2020-01-20', 3),
+    (4, 'Sneha Verma', 1, 'IT', 95000.00, '2019-09-05', 4),
+    (5, 'Rahul Singh', 1, 'Sales', 78000.00, '2021-03-12', 5),
+
+    (6, 'Neha Joshi', 2, 'Human Resources', 55000.00, '2021-07-19', 1),
+    (7, 'Vikas Gupta', 2, 'Human Resources', 52000.00, '2022-02-14', 2),
+    (8, 'Pooja Mehta', 3, 'Finance', 60000.00, '2021-11-08', 3),
+    (9, 'Suresh Yadav', 3, 'Finance', 58000.00, '2022-05-16', 4),
+    (10, 'Anjali Deshmukh', 4, 'IT', 72000.00, '2020-08-24', 5),
+
+    (11, 'Rohan Kulkarni', 4, 'IT', 68000.00, '2021-10-11', 1),
+    (12, 'Kavita Rao', 4, 'IT', 65000.00, '2022-01-17', 2),
+    (13, 'Arjun Malhotra', 5, 'Sales', 57000.00, '2022-06-20', 3),
+    (14, 'Meena Shah', 5, 'Sales', 59000.00, '2021-12-06', 4),
+    (15, 'Deepak Thakur', 5, 'Sales', 54000.00, '2023-01-09', 5),
+
+    (16, 'Nitin Pawar', 6, 'Human Resources', 42000.00, '2023-04-18', 1),
+    (17, 'Swati Mishra', 7, 'Human Resources', 40000.00, '2023-07-03', 2),
+    (18, 'Manish Jain', 8, 'Finance', 45000.00, '2023-02-27', 3),
+    (19, 'Komal Sinha', 9, 'Finance', 43000.00, '2023-08-14', 4),
+    (20, 'Akash Bansal', 10, 'IT', 50000.00, '2023-05-22', 5);
+
+select * from employees;
+
+
+select e.employeeid, e.employeename as employeename , m.EmployeeName as managername
+from employees e
+left join employees m  
+on e.ManagerID = m.EmployeeID
+
+
+select e.employeeid, e.employeename as employeename , m.EmployeeName as managername
+b.branchname
+from employees e
+left join employees m  
+on e.ManagerID = m.EmployeeID
+join branches b 
+on e.branchid = b.branchid
+order by e.employeeid;
+
+-- find all the employees who reports to sneha verma
+
+select e.employeeid, e.employeename as employeename , m.EmployeeName as managername
+from employees e
+left join employees m  
+on e.ManagerID = m.EmployeeID
+where m.EmployeeName = "sneha verma";
+
+
+-- find employees who does not have any manager
+
+select e.employeeid, e.employeename as employeename , m.EmployeeName as managername
+from employees e
+left join employees m  
+on e.ManagerID = m.EmployeeID
+where e.ManagerID is null;
+
+
+-- subqueries
+-- find all customers having balance more than the average balance 
+select * from accounts;
+
+select avg(balance) from accounts;
+
+select customerid, balance, accounttypee from accounts
+where	 balance > 40642;
+
+
+select AccountID, customerid, balance, accounttypee
+from accounts
+where Balance > (
+       select avg(Balance) from accounts
+);
+
+
+-- find all customers having balance more than the average balance 
+-- in the savings account
+
+select avg(balance) from accounts
+where Accounttypee = "savings";
+
+select c.firstname, a.balance from customer c 
+join accounts a 
+on c.customerID = a.customerID
+where a.Accounttypee = "savings";
+
+-- scalar subquery
+-- a scalar subquery returns exactly one row and one column
+
+select customerID, accountid, accounttypee,balance
+from accounts
+where balance > (select avg(balance) from accounts where Accounttypee = "savings")
+&& Accounttypee = "savings";
+
+
+select c.customerID, c.firstname, a.AccountID, a.accounttypee, a.balance
+from accounts a 
+left join customer c 
+on a.customerID = c.customerID
+where balance > (select avg(balance) from accounts where Accounttypee = "savings")
+&& Accounttypee = "savings";
+
+-- find the account (s) having the highest balance
+
+select customerid,accounttypee,balance
+from accounts
+where balance = (select max(Balance) from accounts);
+
+
+-- find customers whose year of birth is earlier than the average year of birth
+-- of all customers
+
+select customerid,firstname,lastname,DateofBirth
+from customer
+where  year(DateofBirth) < (
+select avg(year(DateofBirth)) from customer
+);
+
+
+-- multiple row subquery
+-- a multiple row subquery returns more than one row usually a single column
+
+-- find all customers who have taken at least one loan 
+select * from loans;
+
+select c.customerid,c.firstname,l.loanAmount
+from customer c 
+join loans l 
+on c.customerID = l.customerID;
+
+
+-- find all customers who have at least one savings account
+
+select customerid,firstname from customer where customerID in 
+(select customerid from accounts where Accounttypee = "savings");
+      
+
+select * from accounts;
+
+-- update customer id to 1015 where
+update accounts set customerid = 114
+where accountid = 1014;
+
+
+-- update  accounts type of account id 1009 to current
+update accounts set accounttypee = "current" 
+where accountid = 1009;
+
+ -- update balance to 1100 for account id 1008
+ update accounts set balance = 1100
+ where accountid = 1008;
+
+-- update branche id to 5 for account id 1012
+update accounts set branchid = 5
+where accountid = 1012;
+
+
+-- add account creation date for customer id 109
+update customer set accountcreationdate = "2026-01-12"
+where customerid = 109;
+
+
+select * from loans;
+
+
+update loans set loanamount = 200000
+where loanid = 507;
+
+update loans set customerid = 104
+where loanid = 509;
+
+
+select * from transactions;
+
+update transactions set amount = 6500
+where transactionid = 7;
+
+update transactions set transactiontype = "withdrawal"
+where transactionid = 10;
+
+update transactions set accountid = 1006
+where transactionid = 13;
+
+
+-- find all customers who have an account in branchid = 1. 
+
+select customerid,firstname,lastname from customer 
+where customerID in 
+(select customerid from accounts where branchID = 1);
+
+
+
+create table HighValueAccounts (
+   AccountID int,
+   customerID int,
+   BranchID int,
+   AccountType varchar(20),
+   Balance decimal(10,2),
+   foreign key (customerID) references customer(CustomerID),
+   foreign key (branchID) references branches(BranchID)
+   );
+
+select * from highvalueaccounts;
+
+
+insert into highvalueaccounts (accountid,customerid,branchid,Accounttypee,balance)
+select accountid,customerid,branchid,Accounttypee,balance from accounts
+where Balance > (
+select avg (Balance) from accounts
+);
+
+create table Highbalancecustomer(
+customerid int ,
+totalbalance decimal(10,2)
+);
+
+select * from highvalueaccounts;
+
+insert into highbalancecustomer (customerID,totalbalance)
+select customerID, totalbalance from
+(select customerID, sum(balance) as totalbalance 
+from accounts
+group by customerID) as custbalance 
+where totalbalance > 50000;
+
+select c.firstname,h.customerid,h.totalbalance
+from customer c 
+join highbalancecustomer h 
+on c.customerID = h.customerid;
+
+-- sql views
+
+create view premium_accounts as 
+select
+        accountid,
+        accounttypee,
+        balance,
+        customerid
+        from accounts
+        where balance > 90000;
+        
+        
+select * from premium_accounts;
+        
+        
+create or replace view premium_accounts  as 
+select 
+
+     a.accountid, a.accounttypee, a.balance, a.customerid,
+     t.transactionid,
+     t.transactionsDate,
+     t.transactiontype,
+     t.amount
+     from accounts a 
+     inner join	transactions t 
+     on a.AccountID = t.accountID
+     where a.Balance > 90000;
+
+-- windows functions
+
+select accounttypee,sum(balance) as totalbalance
+from accounts 
+group by Accounttypee;
+
+select * from accounts;
+
+select AccountID,customerID,accounttypee,balance,
+sum(balance) over () as totalbalance
+from accounts;
+
+
+select AccountID,customerID,accounttypee,balance,
+sum(balance) over (partition by Accounttypee) as totalbalance
+from accounts;
+ 
+-- display all accounts with a row number based on account balance 
+select accountid,customerid,accounttypee,balance,
+row_number() over(order by balance desc)  as ranking
+from accounts;
+
+-- rank 
+-- assign a rank to all account based on their balance 
+
+select accountid,customerid,accounttypee,balance,
+rank() over(order by balance desc)  as rankbybalance
+from accounts;
+
+
+-- dense rank () fucntion
+
+select accountid,customerid,accounttypee,balance,
+dense_rank() over(order by balance desc)  as rankbybalance
+from accounts;
+
+
+select accountid,customerid,accounttypee,balance,
+dense_rank() over(partition by Accounttypee order by balance desc)  as rankbybalance
+from accounts;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
